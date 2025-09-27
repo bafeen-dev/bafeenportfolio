@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills & Expertise | Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Rich Theme: Deep Black & Brilliant Gold/Copper
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Deep Black Backgrounds (Rich, dark tones)
+                        'primary': {
+                            950: '#0A0A0A', // Main Page Background (Deep Black)
+                            900: '#1C1C1C', // Navigation and Footer (Dark Charcoal)
+                            800: '#2C2C2C', // Card Background (Medium Charcoal for contrast)
+                        },
+                        // Brilliant Gold/Copper Accent
+                        'accent': {
+                            400: '#FFD700', // Link/Text Accent (Bright Gold)
+                            600: '#B8860B', // Main Highlight (Darker Gold/Copper)
+                            700: '#8B7000', // Darker Highlight for hover
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        .hero-bg {
+            /* Rich gradient using the new gold/copper accents */
+            background-image: linear-gradient(to bottom, rgba(184, 134, 11, 0.95), rgba(139, 112, 0, 0.95)); /* Darker Gold to Deep Gold */
+            /* Adding a subtle texture or pattern might enhance richness, but we'll stick to color for simplicity here */
+        }
+        .skill-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* Enhanced, deeper shadow against the black background */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 5px 10px rgba(0, 0, 0, 0.5);
+            /* Subtle inner glow for depth */
+            border: 1px solid rgba(184, 134, 11, 0.2); 
+        }
+        .skill-card:hover {
+            transform: translateY(-8px); /* Noticeable lift */
+            /* Gold border/shadow on hover */
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.9), 0 0 15px #FFD700;
+        }
+        .progress-bar {
+            height: 10px;
+            border-radius: 9999px; /* rounded-full */
+            background-color: #B8860B; /* accent-600 (Darker Gold) */
+            transition: width 1s ease-out;
+            /* Subtle shadow on the bar itself for depth */
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        /* Style for the Soft Skill cards (Section 3) */
+        .soft-skill-card {
+            border-left: 5px solid #B8860B; /* Left border accent in Darker Gold */
+            padding: 1.5rem;
+            text-align: left;
+            color: #E5E7EB; 
+        }
+    </style>
+</head>
+<body class="bg-primary-950 font-sans text-gray-100 antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-primary-900 shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Site/Page Title -->
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-white tracking-widest uppercase">Expertise</span>
+                </div>
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-bold text-accent-400 border border-accent-600 hover:bg-accent-700 hover:text-white transition duration-300 transform hover:shadow-2xl hover:scale-[1.03] active:scale-95">
+                        <!-- Home Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>Back to Main</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Title and Quick Intro -->
+    <header class="hero-bg py-24 md:py-40 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-4 drop-shadow-lg">
+                My Skills & Technical Expertise
+            </h1>
+            <p class="text-xl sm:text-2xl text-accent-400 mb-8 max-w-4xl mx-auto opacity-95 font-light">
+                A focused look at the technologies, frameworks, and methodologies I leverage to build scalable and modern applications.
+            </p>
+            <!-- Call to action button -->
+            <a href="#tech-skills" class="inline-block bg-accent-400 text-primary-950 font-extrabold py-3 px-10 rounded-xl shadow-2xl hover:bg-white transition duration-300 transform hover:scale-105 uppercase tracking-wider">
+                Explore My Capabilities
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Core Skill Categories (3-Column Grid maintained) -->
+        <section id="tech-skills" class="py-16 md:py-24 bg-primary-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-accent-400 font-semibold tracking-widest uppercase">Technical Foundation</h2>
+                    <p class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl text-white">The Tools I Master</p>
+                </div>
+
+                <!-- Skill Category Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Skill Card 1: Frontend Mastery -->
+                    <div class="skill-card bg-primary-800 p-8 rounded-2xl shadow-xl border-t-4 border-accent-600">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-accent-700 text-white mb-6">
+                            <!-- Icon Placeholder (lucide:layout-grid) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><rect width="7" height="7" x="3" y="3"/><rect width="7" height="7" x="14" y="3"/><rect width="7" height="7" x="14" y="14"/><rect width="7" height="7" x="3" y="14"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Frontend Mastery</h3>
+                        <p class="text-gray-400 mb-4">
+                            Building responsive, performant, and accessible user interfaces using modern best practices.
+                        </p>
+                        <ul class="space-y-2 text-base text-gray-200">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>JavaScript (ES6+)</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>React & Next.js</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Tailwind CSS & SASS</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Card 2: Backend Engineering -->
+                    <div class="skill-card bg-primary-800 p-8 rounded-2xl shadow-xl border-t-4 border-accent-600">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-accent-700 text-white mb-6">
+                            <!-- Icon Placeholder (lucide:database) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M2.15 12.016c0 1.18.8 2.15 2.15 2.996"/><path d="M2.15 12.016c0 1.18.8 2.15 2.15 2.996"/><path d="M2.15 15.016c0 1.18.8 2.15 2.15 2.996"/><path d="M2.15 18.016c0 1.18.8 2.15 2.15 2.996"/><path d="M21.85 12.016c0 1.18-.8 2.15-2.15 2.996"/><path d="M21.85 15.016c0 1.18-.8 2.15-2.15 2.996"/><path d="M21.85 18.016c0 1.18-.8 2.15-2.15 2.996"/><path d="M12 22.016v-2.1"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Backend Engineering</h3>
+                        <p class="text-gray-400 mb-4">
+                            Developing robust, scalable, and secure APIs and microservices. Expertise in relational and NoSQL databases.
+                        </p>
+                        <ul class="space-y-2 text-base text-gray-200">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Node.js & Express.js</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Python & Django/Flask</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>PostgreSQL & MongoDB</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Card 3: Cloud & DevOps -->
+                    <div class="skill-card bg-primary-800 p-8 rounded-2xl shadow-xl border-t-4 border-accent-600">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-accent-700 text-white mb-6">
+                            <!-- Icon Placeholder (lucide:cloud) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M12 2v20"/><path d="M18 12h-8"/><path d="M18 18h-8"/><path d="M18 6h-8"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Cloud & DevOps</h3>
+                        <p class="text-gray-400 mb-4">
+                            Automating deployment, scaling applications, and managing infrastructure on leading cloud platforms.
+                        </p>
+                        <ul class="space-y-2 text-base text-gray-200">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Docker & Containerization</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>AWS / Google Cloud Platform</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-accent-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>CI/CD Pipelines (GitHub Actions)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Proficiency Breakdown (TWO-COLUMN LAYOUT) -->
+        <section id="proficiency" class="bg-primary-900 py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Two-Column Grid for Title and Bars -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-start">
+                    
+                    <!-- Left Column: Title and Description -->
+                    <div class="lg:col-span-1 text-center lg:text-left mb-8 lg:mb-0">
+                        <h2 class="text-base text-accent-400 font-semibold tracking-widest uppercase">Core Skill Proficiency</h2>
+                        <p class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl text-white">My Experience Level</p>
+                        <p class="mt-6 text-xl text-gray-400">
+                            A visual breakdown of my technical confidence and on-the-job experience with my primary development tools.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Skill Bars -->
+                    <div class="lg:col-span-2 space-y-8 max-w-2xl lg:max-w-none mx-auto">
+                        <!-- Skill 1: JavaScript/TypeScript -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-lg font-medium text-white">JavaScript / TypeScript</span>
+                                <span class="text-base font-bold text-accent-400">95% (Expert)</span>
+                            </div>
+                            <div class="w-full bg-primary-800 rounded-full">
+                                <div class="progress-bar" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2: React / Next.js -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-lg font-medium text-white">React / Next.js</span>
+                                <span class="text-base font-bold text-accent-400">90% (Advanced)</span>
+                            </div>
+                            <div class="w-full bg-primary-800 rounded-full">
+                                <div class="progress-bar" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3: Python / Django -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-lg font-medium text-white">Python / Django</span>
+                                <span class="text-base font-bold text-accent-400">80% (Proficient)</span>
+                            </div>
+                            <div class="w-full bg-primary-800 rounded-full">
+                                <div class="progress-bar" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 4: SQL (PostgreSQL/MySQL) -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-lg font-medium text-white">SQL (PostgreSQL / MySQL)</span>
+                                <span class="text-base font-bold text-accent-400">75% (Intermediate)</span>
+                            </div>
+                            <div class="w-full bg-primary-800 rounded-full">
+                                <div class="progress-bar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Soft Skills & CTA (FEATURE CARD LAYOUT) -->
+        <section class="py-16 md:py-24 bg-primary-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-accent-400 font-semibold tracking-widest uppercase">The Human Element</h2>
+                    <p class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl text-white">My Working Style</p>
+                </div>
+                
+                <!-- Soft Skills Grid (Two-column on desktop) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:grid-cols-3">
+                    
+                    <!-- Soft Skill 1 -->
+                    <div class="bg-primary-900 soft-skill-card rounded-2xl shadow-xl">
+                        <p class="text-4xl text-accent-400 mb-3">🗣️</p>
+                        <h4 class="text-xl font-semibold text-white mb-2">Clear Communication</h4>
+                        <p class="text-gray-400">
+                            I focus on translating complex technical concepts into clear, actionable updates for stakeholders and team members, ensuring everyone is aligned.
+                        </p>
+                    </div>
+                    
+                    <!-- Soft Skill 2 -->
+                    <div class="bg-primary-900 soft-skill-card rounded-2xl shadow-xl">
+                        <p class="text-4xl text-accent-400 mb-3">🧠</p>
+                        <h4 class="text-xl font-semibold text-white mb-2">Problem Solving</h4>
+                        <p class="text-gray-400">
+                            A systematic and analytical approach to troubleshooting and engineering robust, future-proof solutions, tackling challenges proactively.
+                        </p>
+                    </div>
+
+                    <!-- Soft Skill 3 -->
+                    <div class="bg-primary-900 soft-skill-card rounded-2xl shadow-xl sm:col-span-2 lg:col-span-1">
+                        <p class="text-4xl text-accent-400 mb-3">🤝</p>
+                        <h4 class="text-xl font-semibold text-white mb-2">Team Collaboration</h4>
+                        <p class="text-gray-400">
+                            Thriving in agile environments, I actively contribute to code reviews and knowledge sharing to elevate team output and maintain high code quality.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Bafeen. Built with Excellence.</p>
+            <p class="mt-2 text-sm">
+                <a href="#" class="hover:text-accent-400 transition duration-200">View Full Resume</a> |
+                <a href="#" class="hover:text-accent-400 transition duration-200">GitHub Profile</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

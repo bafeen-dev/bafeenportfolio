@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bafeen's Contact Card</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Contact Card Container (Premium Dark Theme) -->
+    <div class="w-full max-w-md bg-gray-800 shadow-2xl rounded-2xl p-8 transform transition duration-500 hover:shadow-indigo-500/50 border border-gray-700">
+
+        <header class="text-center mb-8">
+            <!-- Placeholder for Profile Picture -->
+            <!-- The div container ensures the image is perfectly cropped into a circle -->
+            <div class="w-20 h-20 mx-auto mb-4 border-4 border-indigo-400 rounded-full overflow-hidden shadow-lg shadow-indigo-500/20 bg-gray-700">
+                <!-- IMPORTANT: Replace the 'src' attribute below with the URL of your actual profile picture -->
+                <img 
+                    src="bafeen.jpg" 
+                    alt="Profile Picture Placeholder" 
+                    class="w-full h-full object-cover"
+                >
+            </div>
+            <h1 class="text-3xl font-extrabold text-white mb-2">Bafeen's Details</h1>
+            <p class="text-gray-400 text-sm">Let's connect find me on social media or reach out directly.</p>
+        </header>
+
+        <main class="space-y-4">
+            <!-- Instagram Link -->
+            <a href="https://www.instagram.com/bafeen/?hl=en" target="_blank" class="flex items-center p-4 rounded-xl bg-gray-700 hover:bg-gray-600 transition duration-300 group shadow-md hover:shadow-lg">
+                <!-- Instagram Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-500 group-hover:text-pink-400 transition-colors mr-4 flex-shrink-0">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+                <div>
+                    <p class="text-xs font-medium text-gray-400">Instagram</p>
+                    <p class="text-lg font-semibold text-white">@bafeen</p>
+                </div>
+            </a>
+
+            <!-- Phone Number Link (Updated to Indian format/number) -->
+            <a href="tel:+917025907517" class="flex items-center p-4 rounded-xl bg-gray-700 hover:bg-gray-600 transition duration-300 group shadow-md hover:shadow-lg">
+                <!-- Phone Icon (Color changed to Teal for premium look) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-400 group-hover:text-teal-300 transition-colors mr-4 flex-shrink-0">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72a12.84 12.84 0 0 0 .7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45a12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <div>
+                    <p class="text-xs font-medium text-gray-400">Indian Phone Number (Placeholder)</p>
+                    <p class="text-lg font-semibold text-white">+91 70259 07517</p>
+                </div>
+            </a>
+
+            <!-- Gmail/Email Link (Updated email address) -->
+            <a href="mailto:bafeen.dev@gmail.com" class="flex items-center p-4 rounded-xl bg-gray-700 hover:bg-gray-600 transition duration-300 group shadow-md hover:shadow-lg">
+                <!-- Mail Icon (Color changed to Amber/Gold for premium look) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 group-hover:text-amber-300 transition-colors mr-4 flex-shrink-0">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.83 1.83 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <div>
+                    <p class="text-xs font-medium text-gray-400">Gmail Address</p>
+                    <p class="text-lg font-semibold text-white">bafeen.dev@gmail.com</p>
+                </div>
+            </a>
+
+            <!-- Copy Button for Phone (Updated color scheme) -->
+            <button id="copy-phone-btn" class="w-full py-3 mt-4 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition duration-300 shadow-lg shadow-indigo-500/30 active:scale-[0.99] text-base">
+                Copy Phone to Clipboard
+            </button>
+
+            <!-- Home Button (New Requirement) -->
+            <a href="index.html" class="w-full py-3 flex items-center justify-center bg-gray-700 text-white font-semibold rounded-xl hover:bg-gray-600 transition duration-300 active:scale-[0.99] text-base border border-gray-600 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-indigo-400">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Return to Home Page
+            </a>
+            
+            <p id="copy-message" class="text-center text-sm text-gray-400 pt-2 h-6"></p>
+
+        </main>
+
+    </div>
+
+    <script>
+        // Get elements
+        const copyBtn = document.getElementById('copy-phone-btn');
+        const copyMsg = document.getElementById('copy-message');
+        // Updated phone number to Indian format for copying
+        const phoneNumber = '+917025907517';
+
+        /**
+         * Copies text to the clipboard using the older but reliable document.execCommand.
+         * @param {string} text - The text to copy.
+         */
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed'; // Prevents scrolling to the element
+            textarea.style.opacity = 0;
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                const msg = successful ? 'Copied successfully!' : 'Copy failed.';
+                showCopyMessage(msg, successful);
+            } catch (err) {
+                showCopyMessage('Unable to copy.', false);
+                console.error('Copy command failed:', err);
+            }
+
+            document.body.removeChild(textarea);
+        }
+
+        /**
+         * Displays a temporary message to the user.
+         * @param {string} message - The message to display.
+         * @param {boolean} success - Whether the operation was successful (for color cue).
+         */
+        function showCopyMessage(message, success) {
+            copyMsg.textContent = message;
+            copyMsg.classList.remove('text-red-400', 'text-green-400');
+            // Using a brighter green for success in the premium dark theme
+            copyMsg.classList.add(success ? 'text-lime-400' : 'text-red-400');
+            
+            setTimeout(() => {
+                copyMsg.textContent = '';
+            }, 3000); // Clear message after 3 seconds
+        }
+
+        // Add click listener to the button
+        copyBtn.addEventListener('click', () => {
+            copyToClipboard(phoneNumber);
+        });
+    </script>
+</body>
+</html>

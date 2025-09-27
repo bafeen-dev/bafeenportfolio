@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education History | Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Applying a new Deep Teal and Gold/Amber premium theme
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // New Deep Teal/Navy primary color scheme
+                        'primary': {
+                            950: '#0E1B2B', // Main background (was gray-950)
+                            900: '#15293E', // Section background (was gray-900)
+                            800: '#1D3B5C', // Card background (was gray-800)
+                        },
+                        // New Gold/Amber accent color
+                        'accent': {
+                            400: '#FCD34D', // Light accent (was primary-400)
+                            600: '#D97706', // Strong accent (was primary-600)
+                            700: '#B45309', // Dark accent (was primary-700)
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        .hero-bg {
+            /* New gradient using the Deep Teal (primary) scheme */
+            background-image: linear-gradient(to bottom, #15293E, #0E1B2B);
+        }
+        
+        /* TIMELINE STYLES */
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #FCD34D; /* ACCENT-400 */
+            top: 0;
+            bottom: 0;
+            left: 20px; /* Mobile adjustment */
+            margin-left: -2px;
+            
+            /* Center the line on desktop */
+            @media (min-width: 768px) {
+                left: 50%;
+            }
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 100%;
+        }
+
+        /* Timeline dots */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px; /* Default for mobile (left-side items) */
+            background-color: #fff;
+            border: 4px solid #D97706; /* ACCENT-600 */
+            top: 15px;
+            border-radius: 50%;
+            z-index: 10;
+            
+            /* Position dot on the vertical line */
+            left: 14px; /* Mobile adjustment */
+
+            /* Center the dot on the line on desktop */
+            @media (min-width: 768px) {
+                left: 50%;
+                margin-left: -8px;
+            }
+        }
+        
+        /* Desktop specific alignment */
+        @media (min-width: 768px) {
+            .timeline-item {
+                width: 50%;
+                padding-right: 70px;
+            }
+            .timeline-item:nth-child(even) {
+                left: 50%;
+                padding-left: 70px;
+                padding-right: 10px;
+            }
+            /* Connect dots properly for right-side items */
+            .timeline-item:nth-child(even)::after {
+                left: 50%;
+            }
+        }
+        
+        /* Timeline card background color */
+        .timeline-card {
+             background-color: #1D3B5C; /* primary-800 */
+             transition: all 0.3s ease;
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .timeline-card:hover {
+             transform: translateY(-4px);
+             box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-primary-950 font-sans text-gray-100 antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-primary-900 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Site/Page Title -->
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-white tracking-wide">Education Profile</span>
+                </div>
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-accent-400 hover:bg-accent-700 hover:text-white transition duration-300 ease-in-out border border-accent-400 hover:border-accent-700">
+                        Go Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section: Title -->
+    <header class="hero-bg py-16 md:py-24 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
+                My Educational Journey
+            </h1>
+            <p class="text-xl sm:text-2xl text-accent-400 max-w-2xl mx-auto">
+                A chronology of my academic achievements and foundational learning.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Education Timeline -->
+        <section id="education-timeline" class="py-16 md:py-24 bg-primary-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-12">
+                    <h2 class="text-base text-accent-400 font-semibold tracking-wide uppercase">Academic History</h2>
+                    <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl text-white">Milestones in My Formal Education</p>
+                </div>
+
+                <div class="timeline-container mt-12">
+                    
+                    <!-- Entry 1: Integrated M.Sc. (Current) -->
+                    <div class="timeline-item">
+                        <div class="timeline-card p-6 rounded-xl border-l-4 border-accent-400 md:border-l-0 md:border-t-4">
+                            <h3 class="text-2xl font-bold text-white mb-1">Integrated M.Sc. Computer Science with AI & ML</h3>
+                            <p class="text-accent-400 font-semibold mb-2">2023 - Present (Expected Graduation 2028)</p>
+                            <p class="text-lg text-gray-200">
+                                <span class="font-medium">Bharata Matha College, Thrikkakara</span>
+                                <br>Affiliated with Mahatma Gandhi University, Kottayam.
+                            </p>
+                            <p class="mt-3 text-gray-300">
+                                Currently specializing in Artificial Intelligence, Machine Learning, and advanced computing principles, providing a strong theoretical and practical foundation for future technical roles.
+                            </p>
+                            <span class="absolute top-4 right-4 text-xs font-mono px-3 py-1 bg-accent-700 text-white rounded-full">CURRENT</span>
+                        </div>
+                    </div>
+
+                    <!-- Entry 2: Plus Two / HSE -->
+                    <div class="timeline-item">
+                        <div class="timeline-card p-6 rounded-xl border-l-4 border-accent-400 md:border-l-0 md:border-t-4">
+                            <h3 class="text-2xl font-bold text-white mb-1">Higher Secondary Education (Plus Two)</h3>
+                            <p class="text-accent-400 font-semibold mb-2">Passed out in 2022</p>
+                            <p class="text-lg text-gray-200">
+                                <span class="font-medium">GHSS Vaniyambalam, Malappuram</span>
+                                <br>Kerala Government Board of Education.
+                            </p>
+                            <p class="mt-3 text-gray-300">
+                                Completed higher secondary studies, establishing a core knowledge base in key scientific and general subjects.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Dummy item to ensure the line goes to the bottom -->
+                    <div class="timeline-item pb-10"></div> 
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Certifications -->
+        <section id="certifications" class="py-16 md:py-24 bg-primary-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-base text-accent-400 font-semibold tracking-wide uppercase">Focused Learning</h2>
+                    <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl text-white">Web Development Certifications</p>
+                    <p class="mt-4 text-xl text-gray-400 max-w-3xl mx-auto">
+                        In parallel with formal education, I actively pursue specialized online courses to enhance my development skills.
+                    </p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Certificate Card 1 -->
+                    <div class="bg-primary-800 p-5 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center shadow-md hover:bg-primary-700 transition duration-300">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Complete JavaScript Mastery (ES6+)</h4>
+                            <p class="text-gray-400">Platform/Provider: [e.g., Udemy / Coursera]</p>
+                        </div>
+                        <span class="mt-2 sm:mt-0 text-accent-400 font-medium whitespace-nowrap">Focused Skill: Frontend Logic</span>
+                    </div>
+
+                    <!-- Certificate Card 2 -->
+                    <div class="bg-primary-800 p-5 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center shadow-md hover:bg-primary-700 transition duration-300">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Modern CSS & Responsive Design</h4>
+                            <p class="text-gray-400">Platform/Provider: [e.g., FreeCodeCamp / edX]</p>
+                        </div>
+                        <span class="mt-2 sm:mt-0 text-accent-400 font-medium whitespace-nowrap">Focused Skill: UI/UX & Styling</span>
+                    </div>
+                    
+                    <!-- Certificate Card 3 (Placeholder for Backend/Tools) -->
+                    <div class="bg-primary-800 p-5 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center shadow-md hover:bg-primary-700 transition duration-300">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Full-Stack Web Development Bootcamp (MERN/MEAN)</h4>
+                            <p class="text-gray-400">Platform/Provider: [e.g., Codecademy / Local Institute]</p>
+                        </div>
+                        <span class="mt-2 sm:mt-0 text-accent-400 font-medium whitespace-nowrap">Focused Skill: Full-Stack Integration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Bafeen . Academic Profile.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
